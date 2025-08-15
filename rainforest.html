@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rainforest Adventure</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1508780709619-79562169bc64') no-repeat center center;
+      background-size: cover;
+      height: 100vh;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 1.5s ease-in;
+    }
+    h1 {
+      background-color: rgba(0, 100, 0, 0.7);
+      padding: 10px 20px;
+      border-radius: 10px;
+      opacity: 0;
+      animation: fadeInUp 1s ease forwards;
+    }
+    .options {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+      opacity: 0;
+      animation: fadeInUp 1.5s ease forwards;
+      animation-delay: 0.5s;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: rgba(255, 255, 255, 0.8);
+      color: #333;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background-color: #cce5cc;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bg-music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop autoplay></audio>
+  <audio id="bird-sound" src="https://www.fesliyanstudios.com/play-mp3/387" preload="auto"></audio>
+  <audio id="monkey-sound" src="https://www.fesliyanstudios.com/play-mp3/547" preload="auto"></audio>
+
+  <h1>🌴 Which Way Will You Go?</h1>
+  <div class="options">
+    <button onclick="checkAnswer('left')">HEAD LEFT</button>
+    <button onclick="checkAnswer('straight')">GO STRAIGHT</button>
+    <button onclick="checkAnswer('right')">TURN RIGHT</button>
+    <button onclick="checkAnswer('stay')">STAY HERE</button>
+  </div>
+
+  <script>
+    const birdSound = document.getElementById('bird-sound');
+    const monkeySound = document.getElementById('monkey-sound');
+
+    function checkAnswer(choice) {
+      if (choice === 'straight') {
+        birdSound.currentTime = 0;
+        birdSound.play();
+        alert("✅ Correct! You found the hidden path through the rainforest!");
+      } else {
+        monkeySound.currentTime = 0;
+        monkeySound.play();
+        alert("❌ Oops! That path leads to a monkey party. Try again!");
+      }
+    }
+  </script>
+</body>
+</html>
